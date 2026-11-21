@@ -3172,6 +3172,8 @@ input SupRefDesignFilterInput {
   types: [SupRefDesignType!]
   "Filter by a list of reference design statuses if specified."
   statuses: [SupRefDesignStatus!]
+  "Filter by primary part IDs, key part IDs or evaluation kit part IDs if specified. At equal relevance, designs using them as a primary part rank first, then as a key part, then as an evaluation kit."
+  partIds: [String!]
 }
 
 "Input for ordering reference designs by one or more fields."

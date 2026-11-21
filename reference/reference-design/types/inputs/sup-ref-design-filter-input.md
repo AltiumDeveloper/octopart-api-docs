@@ -25,6 +25,7 @@ input SupRefDesignFilterInput {
   tags: [String!]
   types: [SupRefDesignType!]
   statuses: [SupRefDesignStatus!]
+  partIds: [String!]
 }
 ```
 
@@ -61,3 +62,7 @@ Filter by a list of reference design types if specified.
 #### `statuses` · [`[SupRefDesignStatus!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/reference-design/types/enums/sup-ref-design-status.md) list enum
 
 Filter by a list of reference design statuses if specified.
+
+#### `partIds` · [`[String!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) list scalar
+
+Filter by primary part IDs, key part IDs or evaluation kit part IDs if specified. At equal relevance, designs using them as a primary part rank first, then as a key part, then as an evaluation kit.
