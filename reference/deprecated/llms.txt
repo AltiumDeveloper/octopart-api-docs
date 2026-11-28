@@ -3,3 +3,6 @@
 
 ## Reference Design
 - [supRefDesignByIds](https://altiumdeveloper.github.io/octopart-api-docs/reference/deprecated/reference-design/operations/queries/sup-ref-design-by-ids.md): Search a specific reference designs by its unique identifiers. (deprecated: Use 'supRefDesignsByIds' instead.)
+
+## Eval Kit
+- [supEvalKitSoftwareProjectCompatibleEvalKit](https://altiumdeveloper.github.io/octopart-api-docs/reference/deprecated/eval-kit/operations/mutations/sup-eval-kit-software-project-compatible-eval-kit.md): Modify a software project compatible evaluation kit. (deprecated: supEvalKitSoftwareProjectCompatibleEvalKit is deprecated and no longer accepted.)

@@ -29,6 +29,7 @@ type SupEvalKit {
   id: ID!
   title: String!
   publisherId: String!
+  status: SupEvalKitStatus!
   description: String
   sourceUrl: String
   createdAt: DateTime!
@@ -87,6 +88,10 @@ The evaluation kit title.
 #### `publisherId` · [`String!`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The publisher identifier.
+
+#### `status` · [`SupEvalKitStatus!`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) non-null enum
+
+The evaluation kit status.
 
 #### `description` · [`String`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) scalar
 

@@ -36,5 +36,5 @@ Conventions: one endpoint, `https://api.nexar.com/graphql`; auth is a Bearer tok
 ## Optional
 - [Common types](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/llms.txt): Shared scalars, paging, errors and sorting types used across all bounded contexts.
 - [Deprecated](https://altiumdeveloper.github.io/octopart-api-docs/reference/deprecated/llms.txt): deprecated operations by bounded context
-- [Full schema SDL](https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql): ~40389 tokens — prefer per-context slices
-- [llms-full.txt](https://altiumdeveloper.github.io/octopart-api-docs/llms-full.txt): all guides and reference pages as markdown (~213345 tokens)
+- [Full schema SDL](https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql): ~41991 tokens — prefer per-context slices
+- [llms-full.txt](https://altiumdeveloper.github.io/octopart-api-docs/llms-full.txt): all guides and reference pages as markdown (~219760 tokens)

@@ -22,6 +22,7 @@ input SupEvalKitUpdateEvalKitInput {
   publisherId: String
   description: String
   sourceUrl: String
+  status: SupEvalKitStatus
   sourceFile: SupEvalKitFileInput
   removeRefDesignIds: [ID!]
   addRefDesignIds: [ID!]
@@ -54,6 +55,10 @@ The evaluation kit description.
 #### `sourceUrl` · [`String`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) scalar
 
 The evaluation kit source url.
+
+#### `status` · [`SupEvalKitStatus`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) enum
+
+The evaluation kit status. The current status is kept if not specified.
 
 #### `sourceFile` · [`SupEvalKitFileInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-file-input.md) input
 

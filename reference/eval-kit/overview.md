@@ -32,9 +32,9 @@ Look up entities by identifier:
 
 | Kind | Items | Experimental |
 | - | - | - |
-| Queries | 10 | 0 |
-| Mutations | 15 | 0 |
-| Objects | 34 | 0 |
-| Inputs | 32 | 0 |
-| Enums | 5 | 0 |
-| Unions | 15 | 0 |
+| Queries | 11 | 0 |
+| Mutations | 16 | 0 |
+| Objects | 38 | 0 |
+| Inputs | 36 | 0 |
+| Enums | 7 | 0 |
+| Unions | 17 | 0 |

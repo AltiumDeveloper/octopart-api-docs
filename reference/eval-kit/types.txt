@@ -23,8 +23,12 @@
 - [SupEvalKitSoftwareProjectCompatibleEvalKitPayload](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-software-project-compatible-eval-kit-payload.md): Payload associated with updating a software project compatible evaluation kits.
 - [SupEvalKitSoftwareProjectToolchain](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-software-project-toolchain.md)
 - [SupEvalKitSortPreviewImagesPayload](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-sort-preview-images-payload.md)
+- [SupEvalKitTaskStatusPayload](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-task-status-payload.md): The status of a task, for example the artifact generation of a project source.
 - [SupEvalKitUnsetMainRefDesignPayload](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-unset-main-ref-design-payload.md): Payload returned after unsetting the main reference design of an evaluation kit.
 - [SupEvalKitUpdateEvalKitPayload](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-update-eval-kit-payload.md): Payload associated with updating a evaluation kit.
+- [SupEvalKitUpdateEvalKitStatusPayload](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-update-eval-kit-status-payload.md): Payload associated with updating the status of an evaluation kit.
+- [SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-upsert-compatible-eval-kit-project-sources-payload.md): Payload returned after inserting or updating project sources.
+- [SupEvalKitUpsertedCompatibleEvalKitProjectSource](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-upserted-compatible-eval-kit-project-source.md): The result of one inserted or updated project source.
 - [SupSoftwareProjectEvalKitProjectSource](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-software-project-eval-kit-project-source.md)
 - [SupSoftwareProjectEvalKitProjectSourceArtifact](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-software-project-eval-kit-project-source-artifact.md)
 - [SupSoftwareProjectEvalKitSource](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-software-project-eval-kit-source.md)
@@ -43,6 +47,8 @@
 - [SupEvalKitSortPreviewImagesError](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/unions/sup-eval-kit-sort-preview-images-error.md)
 - [SupEvalKitUnsetMainRefDesignError](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/unions/sup-eval-kit-unset-main-ref-design-error.md)
 - [SupEvalKitUpdateEvalKitError](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/unions/sup-eval-kit-update-eval-kit-error.md)
+- [SupEvalKitUpdateEvalKitStatusError](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/unions/sup-eval-kit-update-eval-kit-status-error.md)
+- [SupEvalKitUpsertCompatibleEvalKitProjectSourcesError](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/unions/sup-eval-kit-upsert-compatible-eval-kit-project-sources-error.md)
 - [SupEvalKitAddDevicesInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-add-devices-input.md): Input for adding devices to an evaluation kit.
 - [SupEvalKitAddPreviewImagesInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-add-preview-images-input.md): Input for adding preview images to an evaluation kit.
 - [SupEvalKitAddRefDesignCompatibleEvalKitInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-add-ref-design-compatible-eval-kit-input.md): Input for adding compatible evaluation kits to a reference design.
@@ -72,11 +78,17 @@
 - [SupEvalKitSortPreviewImagesInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-sort-preview-images-input.md): Input for reordering preview images of an evaluation kit.
 - [SupEvalKitUnsetMainRefDesignInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-unset-main-ref-design-input.md): Input for unsetting the main reference design of an evaluation kit.
 - [SupEvalKitUpdateEvalKitInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-update-eval-kit-input.md): Input for evaluation kit update.
+- [SupEvalKitUpdateEvalKitStatusInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-update-eval-kit-status-input.md): Input for evaluation kit status update.
 - [SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-update-software-project-compatible-eval-kit-input.md)
+- [SupEvalKitUpsertCompatibleEvalKitProjectSourceInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-upsert-compatible-eval-kit-project-source-input.md): A project source to insert or update.
+- [SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-upsert-compatible-eval-kit-project-sources-input.md): Input for inserting or updating project sources of a software project compatible evaluation kit.
+- [SupEvalKitUpsertProjectSourceFileInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-upsert-project-source-file-input.md): The zip file of a project source and, optionally, the file service region that holds it.
 - [SupSoftwareProjectCompatibleEvalKitFilterInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-software-project-compatible-eval-kit-filter-input.md): Represents the filter for searching compatible software projects.
 - [SupSoftwareProjectCompatibleEvalKitSortInput](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-software-project-compatible-eval-kit-sort-input.md): Input type for sorting.
 - [SupEvalKitErrorCode](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-error-code.md)
 - [SupEvalKitOrderDirection](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-order-direction.md)
 - [SupEvalKitOrderField](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-order-field.md)
+- [SupEvalKitStatus](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md)
+- [SupEvalKitTaskStatus](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-task-status.md): The status of a task.
 - [SupSoftwareProjectEvalKitProjectSourceDeviceFamily](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-software-project-eval-kit-project-source-device-family.md)
 - [SupSoftwareProjectEvalKitProjectSourceFramework](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-software-project-eval-kit-project-source-framework.md)

@@ -1,7 +1,7 @@
 # Eval Kit — Octopart API
 > Evaluation kits, their devices, parameters, preview images, and the reference designs and software projects they are compatible with.
 
-Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/schema.graphql) (~8152 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/overview.md).
+Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/schema.graphql) (~9754 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/overview.md).
 
 ## Entities
 - [SupEvalKit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit.md): Evaluation Kit — A vendor evaluation kit in the supply catalog, described by its associated devices, its reference designs (including a main one) and the software projects compatible with it. GRID `grid:supply::platform:eval-kit/{id}`. Via: supEvalKitById, supEvalKitsByIds, supEvalKitDetailsByRefDesignId, supEvalKits, supEvalKitSearch, …
@@ -19,6 +19,7 @@ Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-do
 - [supEvalKitSoftwareProjectCompatibleEvalKitsBySoftwareProjectId](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kit-software-project-compatible-eval-kits-by-software-project-id.md): The list of evaluation kit sources associated with the software project.
 - [supEvalKitSoftwareProjectCompatibleEvalKitSearch](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kit-software-project-compatible-eval-kit-search.md): Searches evauation kit compatible software projects.
 - [supEvalKitSoftwareProjectToolchains](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kit-software-project-toolchains.md): Search project source toolchains by querying in the database.
+- [supEvalKitTaskStatuses](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kit-task-statuses.md): Retrieves the status of tasks, for example the artifact generation started by upserting project sources.
 
 ## Mutations
 - [supEvalKitAddDevices](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-add-devices.md): Add devices to an evaluation kit.
@@ -32,10 +33,11 @@ Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-do
 - [supEvalKitPatchParameters](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-patch-parameters.md): Add or remove parameters on an evaluation kit.
 - [supEvalKitSetMainRefDesign](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-set-main-ref-design.md): Set the main reference design for an evaluation kit.
 - [supEvalKitSetParameters](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-set-parameters.md): Replace all parameters on an evaluation kit.
-- [supEvalKitSoftwareProjectCompatibleEvalKit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-software-project-compatible-eval-kit.md): Modify a software project compatible evaluation kit.
 - [supEvalKitSortPreviewImages](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-sort-preview-images.md): Sort preview images of an evaluation kit.
 - [supEvalKitUnsetMainRefDesign](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-unset-main-ref-design.md): Unset a specific main reference design for an evaluation kit.
 - [supEvalKitUpdateEvalKit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-update-eval-kit.md): Update a evaluation kit.
+- [supEvalKitUpdateEvalKitStatus](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-update-eval-kit-status.md): Update the status of an evaluation kit.
+- [supEvalKitUpsertCompatibleEvalKitProjectSources](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-upsert-compatible-eval-kit-project-sources.md): Insert or update project sources of a software project compatible evaluation kit.
 
 ## Optional
-- [All types in Eval Kit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types.txt): one line per type (~3900 tokens)
+- [All types in Eval Kit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types.txt): one line per type (~4574 tokens)

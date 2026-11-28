@@ -23,6 +23,8 @@ input SupEvalKitSearchFilterInput {
   description: String
   partIds: [String!]
   refDesignIds: [ID!]
+  hasRefDesigns: Boolean
+  status: SupEvalKitStatus
 }
 ```
 
@@ -51,3 +53,11 @@ Searches by part identifiers.
 #### `refDesignIds` · [`[ID!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/id.md) list scalar
 
 Searches by reference design identifiers.
+
+#### `hasRefDesigns` · [`Boolean`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) scalar
+
+Filter for evaluation kit that have any valid reference design associated if specified.
+
+#### `status` · [`SupEvalKitStatus`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) enum
+
+Filter by evaluation kit status if specified.
