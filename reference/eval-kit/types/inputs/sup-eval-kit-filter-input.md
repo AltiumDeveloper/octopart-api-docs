@@ -17,11 +17,16 @@ Input for filtering evaluation kits by additional conditions.
 
 ```graphql
 input SupEvalKitFilterInput {
+  statuses: [SupEvalKitStatus!]
   publisherIds: [String!]
 }
 ```
 
 ### Fields
+
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) list enum
+
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.
 
 #### `publisherIds` · [`[String!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) list scalar
 

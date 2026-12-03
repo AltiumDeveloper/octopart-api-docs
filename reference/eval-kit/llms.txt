@@ -1,7 +1,7 @@
 # Eval Kit — Octopart API
 > Evaluation kits, their devices, parameters, preview images, and the reference designs and software projects they are compatible with.
 
-Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/schema.graphql) (~9754 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/overview.md).
+Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/schema.graphql) (~9979 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/overview.md).
 
 ## Entities
 - [SupEvalKit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit.md): Evaluation Kit — A vendor evaluation kit in the supply catalog, described by its associated devices, its reference designs (including a main one) and the software projects compatible with it. GRID `grid:supply::platform:eval-kit/{id}`. Via: supEvalKitById, supEvalKitsByIds, supEvalKitDetailsByRefDesignId, supEvalKits, supEvalKitSearch, …
@@ -10,7 +10,7 @@ Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-do
 - [supEvalKitById](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kit-by-id.md): Search a specific evaluation kit by its unique identifier.
 - [supEvalKitsByIds](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kits-by-ids.md): Search a specific evaluation kit by its unique identifier.
 - [supEvalKitDetailsByRefDesignId](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kit-details-by-ref-design-id.md) (list): The evaluation kits of reference design.
-- [supEvalKits](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kits.md) (list): List a evaluation kits.
+- [supEvalKits](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kits.md) (list): List evaluation kits.
 - [supEvalKitSearch](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/queries/sup-eval-kit-search.md) (list): Searches evaluation kits.
 
 ## Queries

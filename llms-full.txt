@@ -12474,7 +12474,7 @@ deprecated: false
 
 # supEvalKits
 
-List a evaluation kits.
+List evaluation kits. Returns only active evaluation kits by default; set filter.statuses to a list of statuses, or to an empty list to include all statuses.
 
 ### Type
 
@@ -15339,6 +15339,7 @@ Represents the filter for searching evaluation kits.
 
 ```graphql
 input SupEvalKitByRefDesignFilterInput {
+  statuses: [SupEvalKitStatus!]
   q: String
   title: String
   description: String
@@ -15347,6 +15348,10 @@ input SupEvalKitByRefDesignFilterInput {
 ```
 
 ### Fields
+
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) list enum
+
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.
 
 #### `q` · [`String`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) scalar
 
@@ -15695,11 +15700,16 @@ Input for filtering evaluation kits by additional conditions.
 
 ```graphql
 input SupEvalKitFilterInput {
+  statuses: [SupEvalKitStatus!]
   publisherIds: [String!]
 }
 ```
 
 ### Fields
+
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) list enum
+
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.
 
 #### `publisherIds` · [`[String!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) list scalar
 
@@ -15887,6 +15897,7 @@ Represents the filter for searching evaluation kits.
 
 ```graphql
 input SupEvalKitSearchFilterInput {
+  statuses: [SupEvalKitStatus!]
   ids: [ID!]
   q: String
   title: String
@@ -15894,11 +15905,14 @@ input SupEvalKitSearchFilterInput {
   partIds: [String!]
   refDesignIds: [ID!]
   hasRefDesigns: Boolean
-  status: SupEvalKitStatus
 }
 ```
 
 ### Fields
+
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) list enum
+
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.
 
 #### `ids` · [`[ID!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/id.md) list scalar
 
@@ -15927,10 +15941,6 @@ Searches by reference design identifiers.
 #### `hasRefDesigns` · [`Boolean`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) scalar
 
 Filter for evaluation kit that have any valid reference design associated if specified.
-
-#### `status` · [`SupEvalKitStatus`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) enum
-
-Filter by evaluation kit status if specified.
 
 ---
 title: "SupEvalKitSetMainRefDesignInput"
@@ -16618,12 +16628,17 @@ Represents the filter for searching compatible software projects.
 
 ```graphql
 input SupSoftwareProjectCompatibleEvalKitFilterInput {
+  statuses: [SupEvalKitStatus!]
   q: String
   evalKitIds: [ID!]
 }
 ```
 
 ### Fields
+
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) list enum
+
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.
 
 #### `q` · [`String`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) scalar
 
@@ -16781,7 +16796,7 @@ deprecated: false
 
 ### Member Of
 
-[`SupEvalKit`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit.md) object · [`SupEvalKitCreateEvalKitInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-create-eval-kit-input.md) input · [`SupEvalKitSearchFilterInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-search-filter-input.md) input · [`SupEvalKitUpdateEvalKitInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-update-eval-kit-input.md) input · [`SupEvalKitUpdateEvalKitStatusInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-update-eval-kit-status-input.md) input
+[`SupEvalKit`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit.md) object · [`SupEvalKitByRefDesignFilterInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-by-ref-design-filter-input.md) input · [`SupEvalKitCreateEvalKitInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-create-eval-kit-input.md) input · [`SupEvalKitFilterInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-filter-input.md) input · [`SupEvalKitSearchFilterInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-search-filter-input.md) input · [`SupEvalKitUpdateEvalKitInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-update-eval-kit-input.md) input · [`SupEvalKitUpdateEvalKitStatusInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-eval-kit-update-eval-kit-status-input.md) input · [`SupSoftwareProjectCompatibleEvalKitFilterInput`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/inputs/sup-software-project-compatible-eval-kit-filter-input.md) input
 
 ```graphql
 enum SupEvalKitStatus {

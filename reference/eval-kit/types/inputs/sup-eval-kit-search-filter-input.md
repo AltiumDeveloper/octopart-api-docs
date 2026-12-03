@@ -17,6 +17,7 @@ Represents the filter for searching evaluation kits.
 
 ```graphql
 input SupEvalKitSearchFilterInput {
+  statuses: [SupEvalKitStatus!]
   ids: [ID!]
   q: String
   title: String
@@ -24,11 +25,14 @@ input SupEvalKitSearchFilterInput {
   partIds: [String!]
   refDesignIds: [ID!]
   hasRefDesigns: Boolean
-  status: SupEvalKitStatus
 }
 ```
 
 ### Fields
+
+#### `statuses` · [`[SupEvalKitStatus!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) list enum
+
+Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses.
 
 #### `ids` · [`[ID!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/id.md) list scalar
 
@@ -57,7 +61,3 @@ Searches by reference design identifiers.
 #### `hasRefDesigns` · [`Boolean`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) scalar
 
 Filter for evaluation kit that have any valid reference design associated if specified.
-
-#### `status` · [`SupEvalKitStatus`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/enums/sup-eval-kit-status.md) enum
-
-Filter by evaluation kit status if specified.
