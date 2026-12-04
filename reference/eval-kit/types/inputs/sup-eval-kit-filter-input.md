@@ -19,6 +19,8 @@ Input for filtering evaluation kits by additional conditions.
 input SupEvalKitFilterInput {
   statuses: [SupEvalKitStatus!]
   publisherIds: [String!]
+  hasRefDesigns: Boolean
+  hasCompatibleSoftwareProjects: Boolean
 }
 ```
 
@@ -31,3 +33,11 @@ Filter by evaluation kit statuses. Defaults to \[ACTIVE] when omitted. Provide a
 #### `publisherIds` · [`[String!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) list scalar
 
 Filter by a list of publisher (company) identifiers if specified.
+
+#### `hasRefDesigns` · [`Boolean`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) scalar
+
+Filter for evaluation kit that have any valid reference design associated if specified.
+
+#### `hasCompatibleSoftwareProjects` · [`Boolean`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) scalar
+
+Filter for evaluation kit that have any compatible software project associated if specified.

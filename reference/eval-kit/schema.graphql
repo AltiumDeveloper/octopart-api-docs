@@ -1,4 +1,4 @@
-# Octopart API — Eval Kit schema slice (~9979 tokens)
+# Octopart API — Eval Kit schema slice (~10078 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -658,6 +658,10 @@ input SupEvalKitFilterInput {
   statuses: [SupEvalKitStatus!] = [ACTIVE]
   "Filter by a list of publisher (company) identifiers if specified."
   publisherIds: [String!]
+  "Filter for evaluation kit that have any valid reference design associated if specified."
+  hasRefDesigns: Boolean
+  "Filter for evaluation kit that have any compatible software project associated if specified."
+  hasCompatibleSoftwareProjects: Boolean
 }
 
 "Input type for ordering."
@@ -715,6 +719,8 @@ input SupEvalKitSearchFilterInput {
   refDesignIds: [ID!]
   "Filter for evaluation kit that have any valid reference design associated if specified."
   hasRefDesigns: Boolean
+  "Filter for evaluation kit that have any compatible software project associated if specified."
+  hasCompatibleSoftwareProjects: Boolean
 }
 
 "Input for setting the main reference design of an evaluation kit."

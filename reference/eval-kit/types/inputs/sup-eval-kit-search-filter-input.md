@@ -25,6 +25,7 @@ input SupEvalKitSearchFilterInput {
   partIds: [String!]
   refDesignIds: [ID!]
   hasRefDesigns: Boolean
+  hasCompatibleSoftwareProjects: Boolean
 }
 ```
 
@@ -61,3 +62,7 @@ Searches by reference design identifiers.
 #### `hasRefDesigns` · [`Boolean`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) scalar
 
 Filter for evaluation kit that have any valid reference design associated if specified.
+
+#### `hasCompatibleSoftwareProjects` · [`Boolean`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) scalar
+
+Filter for evaluation kit that have any compatible software project associated if specified.
