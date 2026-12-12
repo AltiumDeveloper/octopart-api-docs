@@ -1,4 +1,4 @@
-# Octopart API — Eval Kit schema slice (~10078 tokens)
+# Octopart API — Eval Kit schema slice (~9602 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -112,8 +112,6 @@ type Mutation {
   supEvalKitUpdateEvalKitStatus(input: SupEvalKitUpdateEvalKitStatusInput!): SupEvalKitUpdateEvalKitStatusPayload!
   "Delete a evaluation kit."
   supEvalKitDeleteEvalKit(input: SupEvalKitDeleteEvalKitInput!): SupEvalKitDeleteEvalKitPayload!
-  "Modify a software project compatible evaluation kit."
-  supEvalKitSoftwareProjectCompatibleEvalKit(input: SupEvalKitSoftwareProjectCompatibleEvalKitInput!): SupEvalKitSoftwareProjectCompatibleEvalKitPayload! @deprecated(reason: "supEvalKitSoftwareProjectCompatibleEvalKit is deprecated and no longer accepted.")
   "Add evaluation kits to a reference design."
   supEvalKitAddRefDesignCompatibleEvalKit(input: SupEvalKitAddRefDesignCompatibleEvalKitInput!): SupEvalKitAddRefDesignCompatibleEvalKitPayload!
   "Delete evaluation kits from a reference design."
@@ -128,7 +126,7 @@ type Mutation {
   supEvalKitDeletePreviewImages(input: SupEvalKitDeletePreviewImagesInput!): SupEvalKitDeletePreviewImagesPayload!
   "Sort preview images of an evaluation kit."
   supEvalKitSortPreviewImages(input: SupEvalKitSortPreviewImagesInput!): SupEvalKitSortPreviewImagesPayload!
-  "Insert or update project sources of a software project compatible evaluation kit. A project source is identified by type, device family, toolchain, toolchain version and framework (CMAKE and RASCCMAKE count as the same type); a match is updated, otherwise a new project source is added. SDM generation is started for every project source."
+  "Insert or update project sources of a software project compatible evaluation kit. A project source is identified by type, device family, toolchain, toolchain version and framework (CMAKE and RASCCMAKE count as the same type); a match is updated, otherwise a new project source is added. SDM generation is started for every project source. With replace existing, the upload is always added as a new project source, and every current project source is removed once its SDM generation finishes."
   supEvalKitUpsertCompatibleEvalKitProjectSources(input: SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput!): SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload!
   "Set the main reference design for an evaluation kit."
   supEvalKitSetMainRefDesign(input: SupEvalKitSetMainRefDesignInput!): SupEvalKitSetMainRefDesignPayload!
@@ -342,11 +340,6 @@ type SupEvalKitSetParametersPayload {
   errors: [SupEvalKitSetParametersError!]
 }
 
-"Payload associated with updating a software project compatible evaluation kits."
-type SupEvalKitSoftwareProjectCompatibleEvalKitPayload {
-  errors: [SupEvalKitSoftwareProjectCompatibleEvalKitError!]
-}
-
 type SupEvalKitSoftwareProjectToolchain {
   toolchainId: String! @deprecated(reason: "Fields play a technical role for internal uses.")
   name: String!
@@ -423,6 +416,8 @@ type SupEvalKitUpsertedCompatibleEvalKitProjectSource {
   taskId: String
   "The reference sent with the project source, or an empty string when none was sent."
   reference: String!
+  "True when a task was already pending or running for this project source. False when a new task was created for this request."
+  deduplicated: Boolean!
 }
 
 type SupSoftwareProjectEvalKitProjectSource {
@@ -524,8 +519,6 @@ union SupEvalKitSetMainRefDesignError = SupEvalKitOperationFailedError | SupEval
 
 union SupEvalKitSetParametersError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
 
-union SupEvalKitSoftwareProjectCompatibleEvalKitError = SupEvalKitOperationFailedError
-
 union SupEvalKitSortPreviewImagesError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
 
 union SupEvalKitUnsetMainRefDesignError = SupEvalKitOperationFailedError | SupEvalKitNotFoundError
@@ -596,13 +589,6 @@ input SupEvalKitCreateEvalKitInput {
   partIds: [String!]
   "The list of Compatible Software Project identifiers associated with the evaluation kit."
   compatibleSoftwareProjectIds: [ID!] @deprecated(reason: "CompatibleSoftwareProjectIds is deprecated and no longer accepted.")
-}
-
-input SupEvalKitCreateSoftwareProjectCompatibleEvalKitInput {
-  "The evaluation kit identifier."
-  evalKitId: ID!
-  "The project sources associated with the evaluation kit source."
-  projectSources: [SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput!]!
 }
 
 "Input for deleting devices from an evaluation kit."
@@ -696,11 +682,6 @@ input SupEvalKitPatchParametersInput {
   removeParameters: [SupEvalKitParameterInfoInput!]
 }
 
-input SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput {
-  "The compatible evaluation kit identifier."
-  compatibleEvalKitId: String!
-}
-
 "Represents the filter for searching evaluation kits."
 input SupEvalKitSearchFilterInput {
   "Filter by evaluation kit statuses. Defaults to [ACTIVE] when omitted. Provide a list to filter by those statuses, or an empty list or null to include all statuses."
@@ -737,39 +718,6 @@ input SupEvalKitSetParametersInput {
   evaluationKitId: ID!
   "The complete new set of parameters. Deletes all existing parameters and values, then inserts these."
   parameters: [SupEvalKitParameterInput!]
-}
-
-"Input for software project update."
-input SupEvalKitSoftwareProjectCompatibleEvalKitInput {
-  "The software project identifier."
-  id: ID!
-  "Add a new software project evaluation kit project sources."
-  addCompatibleEvalKits: [SupEvalKitCreateSoftwareProjectCompatibleEvalKitInput!]
-  "Update current existing evaluation kit project sources."
-  updateCompatibleEvalKits: [SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput!]
-  "Remove current existing evaluation kit project sources."
-  removeCompatibleEvalKits: [SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput!]
-}
-
-input SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput {
-  "The URL of the source associated with the evaluation kit source."
-  sourceUrl: String
-  "The upload file of the source associated with the evaluation kit source."
-  sourceFile: SupEvalKitFileInput
-  "The URL of the config XML associated with the evaluation kit source."
-  configXmlUrl: String!
-  "The artifact version associated with the evaluation kit source."
-  artifactVersion: String
-  "The driver framework of the project source."
-  framework: SupSoftwareProjectEvalKitProjectSourceFramework
-  "The device family of the project source."
-  family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily
-  "The toolchain identifier. A toolchain may be selected without a version."
-  toolchainId: String
-  "The supported version string from the toolchain catalog. Must belong to the selected toolchain."
-  toolchainVersion: String
-  "The project source type."
-  type: SupSoftwareProjectEvalKitProjectSourceType!
 }
 
 "Represents the filter for searching project source toolchains."
@@ -852,15 +800,6 @@ input SupEvalKitUpdateEvalKitStatusInput {
   status: SupEvalKitStatus!
 }
 
-input SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput {
-  "The compatible evaluation kit identifier."
-  compatibleEvalKitId: String!
-  "The evaluation kit identifier."
-  evalKitId: ID!
-  "Replace the current software project evaluation kit project sources with these ones."
-  newProjectSources: [SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput!]
-}
-
 "A project source to insert or update."
 input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
   "Optional label returned unchanged with the result of this project source. A GUID is recommended. Must be unique within the request."
@@ -887,8 +826,12 @@ input SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput {
   softwareProjectId: ID!
   "The unique identifier of the evaluation kit."
   evalKitId: ID!
-  "The project sources to insert or update. Results are returned in the same order."
+  "The project source to insert or update. Exactly one project source is required."
   projectSources: [SupEvalKitUpsertCompatibleEvalKitProjectSourceInput!]!
+  "When false (default) and an artifact generation task is already pending or running for a project source, no new task is created for it and that task is returned with deduplicated=true. When true, a new task is created for every project source and runs alongside the existing one."
+  force: Boolean! = false
+  "Replace the existing project sources if enabled, default to false. When true, the uploaded project source is always added as a new project source, whatever its type, device family or toolchain, and a new artifact generation task is created. Every current project source of the software project and evaluation kit is removed once that task finishes. Force has no effect when this is true."
+  replaceExisting: Boolean! = false
 }
 
 "The zip file of a project source and, optionally, the file service region that holds it."

@@ -34,7 +34,7 @@ Look up entities by identifier:
 | - | - | - |
 | Queries | 11 | 0 |
 | Mutations | 16 | 0 |
-| Objects | 38 | 0 |
-| Inputs | 36 | 0 |
+| Objects | 37 | 0 |
+| Inputs | 31 | 0 |
 | Enums | 7 | 0 |
-| Unions | 17 | 0 |
+| Unions | 16 | 0 |

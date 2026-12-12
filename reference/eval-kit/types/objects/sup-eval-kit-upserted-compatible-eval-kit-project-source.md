@@ -20,6 +20,7 @@ type SupEvalKitUpsertedCompatibleEvalKitProjectSource {
   projectSourceId: String!
   taskId: String
   reference: String!
+  deduplicated: Boolean!
 }
 ```
 
@@ -36,3 +37,7 @@ The task identifier of the artifact generation for this project source. Null whe
 #### `reference` · [`String!`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The reference sent with the project source, or an empty string when none was sent.
+
+#### `deduplicated` · [`Boolean!`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/boolean.md) non-null scalar
+
+True when a task was already pending or running for this project source. False when a new task was created for this request.

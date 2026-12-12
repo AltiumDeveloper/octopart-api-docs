@@ -1,7 +1,7 @@
 # Eval Kit — Octopart API
 > Evaluation kits, their devices, parameters, preview images, and the reference designs and software projects they are compatible with.
 
-Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/schema.graphql) (~10078 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/overview.md).
+Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/schema.graphql) (~9602 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/overview.md).
 
 ## Entities
 - [SupEvalKit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit.md): Evaluation Kit — A vendor evaluation kit in the supply catalog, described by its associated devices, its reference designs (including a main one) and the software projects compatible with it. GRID `grid:supply::platform:eval-kit/{id}`. Via: supEvalKitById, supEvalKitsByIds, supEvalKitDetailsByRefDesignId, supEvalKits, supEvalKitSearch, …
@@ -40,4 +40,4 @@ Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-do
 - [supEvalKitUpsertCompatibleEvalKitProjectSources](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/operations/mutations/sup-eval-kit-upsert-compatible-eval-kit-project-sources.md): Insert or update project sources of a software project compatible evaluation kit.
 
 ## Optional
-- [All types in Eval Kit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types.txt): one line per type (~4574 tokens)
+- [All types in Eval Kit](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types.txt): one line per type (~4183 tokens)
