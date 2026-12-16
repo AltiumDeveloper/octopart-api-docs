@@ -1685,7 +1685,6 @@ type SupPartSeries {
   url: String!
 }
 
-"Price in a specific currency + quantity.  By supplying a `currency` parameter the API will populate an estimated convertedPrice in the user's desired currency."
 type SupPricePoint {
   "Cache ID"
   _cacheId: String!

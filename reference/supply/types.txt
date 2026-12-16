@@ -26,7 +26,7 @@
 - [SupPartResultSet](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-part-result-set.md): Result of part search.
 - [SupPartSeller](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-part-seller.md): A company with offers for a given part
 - [SupPartSeries](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-part-series.md): A Part can be a member of a PartSeries, which represents a product line or "family" of parts from the manufacturer.
-- [SupPricePoint](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-price-point.md): Price in a specific currency + quantity.
+- [SupPricePoint](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-price-point.md)
 - [SupReferenceDesign](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-reference-design.md)
 - [SupSearchCorrection](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-search-correction.md)
 - [SupSpec](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-spec.md): Represents a specific value of an Attribute for a given Part

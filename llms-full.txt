@@ -2711,8 +2711,6 @@ deprecated: false
 
 # SupPricePoint
 
-Price in a specific currency + quantity. By supplying a `currency` parameter the API will populate an estimated convertedPrice in the user's desired currency.
-
 ### Member Of
 
 [`SupOffer`](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-offer.md) object · [`SupPart`](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-part.md) object

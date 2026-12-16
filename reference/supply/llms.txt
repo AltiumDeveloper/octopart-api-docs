@@ -1,7 +1,7 @@
 # Supply — Octopart API
 > Parts, offers, sellers, manufacturers, categories, attributes, part search and part matching.
 
-Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/schema.graphql) (~8076 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/overview.md).
+Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/schema.graphql) (~8035 tokens). Overview: [overview](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/overview.md).
 
 ## Entities
 - [SupCompany](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types/objects/sup-company.md): Company — Supply Company represents an organization in the electronics supply chain. GRID `grid:supply::platform:company/{id}`. Via: supManufacturers, supSellers, SupCompanyBucket.company, SupPart.manufacturer, SupPartSeller.company, …
@@ -26,4 +26,4 @@ Schema slice: [schema.graphql](https://altiumdeveloper.github.io/octopart-api-do
 - [supSuggest](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/operations/queries/sup-suggest.md): Attempt to complete a partial query string.
 
 ## Optional
-- [All types in Supply](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types.txt): one line per type (~1883 tokens)
+- [All types in Supply](https://altiumdeveloper.github.io/octopart-api-docs/reference/supply/types.txt): one line per type (~1872 tokens)

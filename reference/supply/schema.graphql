@@ -1,4 +1,4 @@
-# Octopart API — Supply schema slice (~8076 tokens)
+# Octopart API — Supply schema slice (~8035 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -705,7 +705,6 @@ type SupPartSeries {
   url: String!
 }
 
-"Price in a specific currency + quantity.  By supplying a `currency` parameter the API will populate an estimated convertedPrice in the user's desired currency."
 type SupPricePoint {
   "Cache ID"
   _cacheId: String!
