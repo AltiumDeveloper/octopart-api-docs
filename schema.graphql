@@ -2067,6 +2067,8 @@ type SupSoftwareProjectEvalKitProjectSource {
   artifactVersion: String
   "The selected toolchain version string."
   toolchainVersion: String
+  "The commit SHA of the project source."
+  commitSha: String
   "The selected toolchain and its supported versions."
   toolchain: SupEvalKitSoftwareProjectToolchain
   "The driver framework of the project source."
@@ -3154,6 +3156,8 @@ input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
   toolchain: String!
   "The supported version string from the toolchain catalog. Must belong to the selected toolchain."
   toolchainVersion: String!
+  "Optional commit SHA of the project source."
+  commitSha: String
   "The artifact version, e.g. fsp_6.4.0. It is not used to find an existing project source: a different version updates it."
   artifactVersion: String!
 }

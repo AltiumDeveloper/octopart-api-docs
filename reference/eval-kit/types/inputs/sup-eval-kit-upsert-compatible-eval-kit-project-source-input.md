@@ -24,6 +24,7 @@ input SupEvalKitUpsertCompatibleEvalKitProjectSourceInput {
   framework: SupSoftwareProjectEvalKitProjectSourceFramework!
   toolchain: String!
   toolchainVersion: String!
+  commitSha: String
   artifactVersion: String!
 }
 ```
@@ -57,6 +58,10 @@ The toolchain name, as listed by the toolchains query. Names are not case-sensit
 #### `toolchainVersion` · [`String!`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) non-null scalar
 
 The supported version string from the toolchain catalog. Must belong to the selected toolchain.
+
+#### `commitSha` · [`String`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) scalar
+
+Optional commit SHA of the project source.
 
 #### `artifactVersion` · [`String!`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) non-null scalar
 

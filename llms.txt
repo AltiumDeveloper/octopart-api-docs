@@ -24,6 +24,10 @@ Conventions: one endpoint, `https://api.nexar.com/graphql`; auth is a Bearer tok
 - [Errors](https://altiumdeveloper.github.io/octopart-api-docs/guides/errors.md): The errors array and partial data, and the typed errors in mutation payloads.
 - [Plans and limits](https://altiumdeveloper.github.io/octopart-api-docs/guides/plans-and-limits.md): What the plan tier, plan feature and constraint notes in field and argument descriptions mean.
 
+## Changelog
+- [Changelog for 2026](https://altiumdeveloper.github.io/octopart-api-docs/changelog/2026.md): History of additions, changes, and removals to the Octopart API.
+- [Changelog for 2025](https://altiumdeveloper.github.io/octopart-api-docs/changelog/2025.md): History of additions, changes, and removals to the Octopart API.
+
 ## Developer Center
 - [Quick start (Octopart API)](https://www.altium.com/documentation/altium-developer-center/quick-starts/octopart-api)
 - [Octopart API overview](https://www.altium.com/documentation/altium-developer-center/octopart/api)
@@ -36,5 +40,5 @@ Conventions: one endpoint, `https://api.nexar.com/graphql`; auth is a Bearer tok
 ## Optional
 - [Common types](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/llms.txt): Shared scalars, paging, errors and sorting types used across all bounded contexts.
 - [Deprecated](https://altiumdeveloper.github.io/octopart-api-docs/reference/deprecated/llms.txt): deprecated operations by bounded context
-- [Full schema SDL](https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql): ~41798 tokens — prefer per-context slices
-- [llms-full.txt](https://altiumdeveloper.github.io/octopart-api-docs/llms-full.txt): all guides and reference pages as markdown (~217226 tokens)
+- [Full schema SDL](https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql): ~41831 tokens — prefer per-context slices
+- [llms-full.txt](https://altiumdeveloper.github.io/octopart-api-docs/llms-full.txt): all guides and reference pages as markdown (~301303 tokens)

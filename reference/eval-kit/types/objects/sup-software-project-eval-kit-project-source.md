@@ -21,6 +21,7 @@ type SupSoftwareProjectEvalKitProjectSource {
   configXmlUrl: String!
   artifactVersion: String
   toolchainVersion: String
+  commitSha: String
   toolchain: SupEvalKitSoftwareProjectToolchain
   framework: SupSoftwareProjectEvalKitProjectSourceFramework
   family: SupSoftwareProjectEvalKitProjectSourceDeviceFamily
@@ -50,6 +51,10 @@ The artifact version.
 #### `toolchainVersion` · [`String`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) scalar
 
 The selected toolchain version string.
+
+#### `commitSha` · [`String`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) scalar
+
+The commit SHA of the project source.
 
 #### `toolchain` · [`SupEvalKitSoftwareProjectToolchain`](https://altiumdeveloper.github.io/octopart-api-docs/reference/eval-kit/types/objects/sup-eval-kit-software-project-toolchain.md) object
 
