@@ -38,23 +38,26 @@ if (process.env.APIDOCS_SCHEMA_FILE) {
   process.exit(0);
 }
 
-let response;
+// Fetch, read and convert in one step: a failure anywhere (network, timeout while reading the body, unexpected HTML)
+// falls back to the placeholder instead of aborting the whole `npm run apidocs` chain.
+let html, header, years, singlePage;
 try {
-  response = await fetch(CHANGELOG_URL, { signal: AbortSignal.timeout(30000) });
+  const response = await fetch(CHANGELOG_URL, { signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  html = await response.text();
+  ({ header, years } = await htmlToChangelogYears(html));
+  // Tracker layout changed: keep the whole changelog on one page rather than dropping it.
+  if (years.length === 0) singlePage = await htmlToChangelog(html);
 } catch (error) {
   console.warn(`fetch-changelog: ${error.message} from ${CHANGELOG_URL}; continuing with placeholder`);
-  writePlaceholder('fetch failed');
+  writePlaceholder('fetch or conversion failed');
   process.exit(0);
 }
 
-const html = await response.text();
-const { header, years } = await htmlToChangelogYears(html);
 resetOutDir();
 
 if (years.length === 0) {
-  // Tracker layout changed: keep the whole changelog on one page rather than dropping it.
-  const markdown = await htmlToChangelog(html);
+  const markdown = singlePage;
   writeFileSync(INDEX, `---\ntitle: Changelog\ndescription: ${CHANGELOG_DESCRIPTION}\n---\n\n<div className="changelog-page">\n\n${markdown}\n</div>\n`);
   console.warn(`fetch-changelog: no year sections found; wrote ${INDEX} as a single page`);
   process.exit(0);

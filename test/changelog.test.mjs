@@ -54,6 +54,14 @@ test('wrapSections nests sections by heading level and closes them when the leve
   ].join('\n\n'));
 });
 
+test('wrapSections ignores heading-like lines inside fenced code blocks', () => {
+  const md = ['### 15-Dec-2026', '', '```', '### not a heading', '```', '', '~~~~', '#### nor this', '~~~', '~~~~', '', 'after'].join('\n');
+  assert.equal(wrapSections(md), [
+    '<ChangelogSection level={1}>', '### 15-Dec-2026',
+    '```\n### not a heading\n```', '~~~~\n#### nor this\n~~~\n~~~~', 'after', '</ChangelogSection>',
+  ].join('\n\n'));
+});
+
 test('wrapSections leaves text without section headings alone', () => {
   assert.equal(wrapSections('# Title\n\nintro'), '# Title\n\nintro');
 });
@@ -71,12 +79,13 @@ test('renderYearNav bolds the current year and links the others; the newest year
 
 test('renderYearPage gives year pages a stable slug and the sidebar; the index page neither', () => {
   const page = renderYearPage({ year: '2025', years: ['2026', '2025'], header: '# Octopart API\n\nGraphQL schema changelog', markdown: 'body' });
-  assert.match(page, /^---\ntitle: Changelog\n/);
+  assert.match(page, /^---\ntitle: Changelog for 2025\n/);
   assert.match(page, /\nslug: \/changelog\/2025\ndisplayed_sidebar: docs\n---\n/);
   assert.match(page, /\n---\n\nimport \{ ChangelogSection, ChangelogToggleAll \} from '@site\/src\/components\/Changelog';\n\n/);
   assert.match(page, /<div className="changelog-page">\n\n# Octopart API\n\nGraphQL schema changelog\n\n<div className="cl-toolbar">\n\n<nav className="cl-years"/);
   assert.match(page, /<\/nav>\n\n<ChangelogToggleAll \/>\n\n<\/div>\n\nbody\n\n<\/div>\n$/);
   const index = renderYearPage({ year: '2026', years: ['2026', '2025'], markdown: 'body', index: true });
+  assert.match(index, /^---\ntitle: Changelog\n/);
   assert.ok(!index.includes('slug:') && !index.includes('displayed_sidebar'), index);
   assert.ok(index.includes('**2026**\n[2025](./2025.mdx)'), index);
 });
@@ -86,8 +95,11 @@ test('readChangelogs returns the year pages newest first, skipping the index; el
   mkdirSync(join(docs, 'changelog'));
   writeFileSync(join(docs, 'changelog', 'index.mdx'), '---\ntitle: Changelog\n---\n');
   assert.deepEqual(readChangelogs(docs).map((c) => c.route), ['changelog']);
-  writeFileSync(join(docs, 'changelog', '2025.mdx'), '---\ntitle: Changelog for 2025\n---\n');
-  writeFileSync(join(docs, 'changelog', '2026.mdx'), '---\ntitle: Changelog for 2026\n---\n');
+  // Pages as the generator writes them, so the titles checked below are the real ones.
+  const years = ['2026', '2025'];
+  for (const year of years) {
+    writeFileSync(join(docs, 'changelog', `${year}.mdx`), renderYearPage({ year, years, markdown: 'body' }));
+  }
   const pages = readChangelogs(docs);
   assert.deepEqual(pages.map((c) => [c.route, c.title]), [['changelog/2026', 'Changelog for 2026'], ['changelog/2025', 'Changelog for 2025']]);
   assert.deepEqual(readChangelogs(join(docs, 'missing')), []);

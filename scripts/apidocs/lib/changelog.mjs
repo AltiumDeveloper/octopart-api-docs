@@ -86,13 +86,16 @@ export function renderYearNav(years, current) {
 // One changelog page. index.mdx shows the newest year at /changelog; every year, the newest included, also gets a
 // stable /changelog/YYYY page (kept out of the sidebar, but displayed with it).
 const SECTION_HEADING = /^(#{3,6})\s/;
+const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 
 // Wraps each ###–###### heading and everything under it in a collapsible <ChangelogSection>, nested by heading level
 // (### date › #### Breaking/Non-breaking › ##### bounded context › ###### kind), mirroring the tracker's <details>.
 // Headings stay Markdown lines so anchors and the search index (which reads them from the source) are unchanged.
+// Lines inside fenced code blocks are never treated as headings.
 export function wrapSections(markdown) {
   const out = [];
   const open = [];
+  let fence = null; // the opening fence (e.g. ``` or ~~~~) while inside a code block
   const closeFrom = (depth) => {
     while (open.length > 0 && open.at(-1) >= depth) {
       open.pop();
@@ -100,6 +103,19 @@ export function wrapSections(markdown) {
     }
   };
   for (const line of markdown.split('\n')) {
+    const fenceMatch = FENCE.exec(line);
+    if (fence) {
+      // A closing fence uses the same character, is at least as long, and has nothing after it.
+      const [, marks, rest] = fenceMatch ?? [];
+      if (marks && marks[0] === fence[0] && marks.length >= fence.length && !rest.trim()) fence = null;
+      out.push(line);
+      continue;
+    }
+    if (fenceMatch) {
+      fence = fenceMatch[1];
+      out.push(line);
+      continue;
+    }
     const match = SECTION_HEADING.exec(line);
     if (!match) {
       out.push(line);
@@ -121,7 +137,8 @@ const COMPONENTS_IMPORT = "import { ChangelogSection, ChangelogToggleAll } from 
 export function renderYearPage({ year, years, header = '', markdown, index = false }) {
   const frontmatter = [
     '---',
-    'title: Changelog',
+    // Year pages are titled per year so llms.txt, llms-full.txt and the search index can tell them apart.
+    `title: ${index ? 'Changelog' : `Changelog for ${year}`}`,
     `description: ${CHANGELOG_DESCRIPTION}`,
     ...(index ? [] : [`slug: /changelog/${year}`, 'displayed_sidebar: docs']),
     '---',
