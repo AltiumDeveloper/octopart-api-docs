@@ -44,18 +44,19 @@ The published `schema.graphql` is the scoped SDL. `annotate` prints what it remo
    takes `platformAPI` first. `nexarAPI` is transitional: the supply API is moving to the platform.
    Overview pages list their CDM entities (Entities table) but have no Common Data Model subset card: the one
    `supply` subset spans every context, so its description would repeat on all of them.
-3. `annotate` scopes the SDL (above) and assigns every type and operation to a bounded context using
+3. `fetch-changelog` fetches the Octopart API changelog from
+   [graphql-changelog-tracker](https://github.com/AltiumDeveloper/graphql-changelog-tracker) (its GitHub Pages
+   `OctopartApi` feed) and writes one page per year, `docs/changelog/YYYY.mdx`, plus `docs/changelog/index.mdx`
+   showing the newest year. Writes a placeholder page if the fetch fails so the build is never blocked.
+4. `annotate` scopes the SDL (above) and assigns every type and operation to a bounded context using
    `config/context-map.yaml`, then writes `.schema/report.json`. The build fails if a name is unassigned and not
    listed in `config/unassigned-allowlist.txt`.
-4. `graphql-to-doc`: graphql-markdown renders `docs/reference/**`.
-5. `postprocess` writes the bounded-context overview pages and the sidebar index.
-6. `search:index` writes the search index `static/search-index.json`.
+5. `graphql-to-doc`: graphql-markdown renders `docs/reference/**`.
+6. `postprocess` writes the bounded-context overview pages and the sidebar index.
+7. `search:index` writes the search index `static/search-index.json`.
 
 `npm run build` then builds the Docusaurus site, and `npm run llms` adds the LLM surface to `build/`. The GitHub
 workflow runs all three nightly.
-
-There is no changelog section yet: the changelog tracker the Altium 365 site reads has no Octopart feed.
-`fetch-changelog` and the changelog rendering are kept and can be enabled when one exists.
 
 ## Local development
 

@@ -36,13 +36,12 @@ Decisions and gaps found while setting up the site. Nothing here is published.
 1. **Smoke test.** `npm run test:smoke` builds from the Altium 365 fixture (`test/fixtures/`) and asserts Altium 365
    pages. It needs an Octopart fixture and assertions; its overview assertions also expect
    the Common Data Model subset card, which this site's overview pages do not have (they keep the Entities table). It is not run in CI.
-2. **Changelog.** The changelog tracker has no Octopart feed, so the site has no Changelog section.
-3. **Pages.** The repository `AltiumDeveloper/octopart-api-docs` exists, with Discussions and giscus comments
+2. **Pages.** The repository `AltiumDeveloper/octopart-api-docs` exists, with Discussions and giscus comments
    configured. After the first workflow run on `main` creates the `gh-pages` branch, set Settings → Pages → Source to
    "Deploy from a branch", `gh-pages`, root.
-4. **Canonical domain.** `url` is `https://altiumdeveloper.github.io`, as on the Altium 365 site; GitHub serves the
+3. **Canonical domain.** `url` is `https://altiumdeveloper.github.io`, as on the Altium 365 site; GitHub serves the
    org's sites from `docs.developer.altium.com` with a 301 redirect. Sitemap, canonical links and `llms.txt` use the
    github.io URLs. Switch all sites together if the custom domain becomes the canonical one.
-5. **Developer Center links.** The Developer Center pages and the Altium 365 API site do not link here yet.
-6. **Errors guide.** It covers the `errors` array and payload errors only. The `extensions.code` values and HTTP
+4. **Developer Center links.** The Developer Center pages and the Altium 365 API site do not link here yet.
+5. **Errors guide.** It covers the `errors` array and payload errors only. The `extensions.code` values and HTTP
    status codes of the Nexar gateway are not documented anywhere public that this site could rely on.
