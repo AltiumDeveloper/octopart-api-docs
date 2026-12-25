@@ -26,7 +26,6 @@ input SupEvalKitCreateEvalKitInput {
   refDesignIds: [ID!]
   previewImages: [SupEvalKitFileInput!]!
   partIds: [String!]
-  compatibleSoftwareProjectIds: [ID!] @deprecated
 }
 ```
 
@@ -67,11 +66,3 @@ The list of evaluation kit images input. The first image will be the best previe
 #### `partIds` · [`[String!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/string.md) list scalar
 
 The list of Part identifiers associated with the evaluation kit.
-
-#### Deprecated
-
-#### `compatibleSoftwareProjectIds` · [`[ID!]`](https://altiumdeveloper.github.io/octopart-api-docs/reference/common/types/scalars/id.md) **DEPRECATED** list scalar
-
-> **Deprecated:** CompatibleSoftwareProjectIds is deprecated and no longer accepted.
-
-The list of Compatible Software Project identifiers associated with the evaluation kit.

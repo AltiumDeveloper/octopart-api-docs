@@ -1,4 +1,4 @@
-# Octopart API — Eval Kit schema slice (~9634 tokens)
+# Octopart API — Eval Kit schema slice (~9464 tokens)
 # Not a complete schema: types from other contexts are referenced, not defined.
 # Full schema for code generation: https://altiumdeveloper.github.io/octopart-api-docs/schema.graphql
 # Referenced from other contexts:
@@ -589,8 +589,6 @@ input SupEvalKitCreateEvalKitInput {
   previewImages: [SupEvalKitFileInput!]!
   "The list of Part identifiers associated with the evaluation kit."
   partIds: [String!]
-  "The list of Compatible Software Project identifiers associated with the evaluation kit."
-  compatibleSoftwareProjectIds: [ID!] @deprecated(reason: "CompatibleSoftwareProjectIds is deprecated and no longer accepted.")
 }
 
 "Input for deleting devices from an evaluation kit."
@@ -788,10 +786,6 @@ input SupEvalKitUpdateEvalKitInput {
   addPartIds: [String!]
   "Replace the current evaluation kit preview images with these ones. The first image will be used as a best preview image."
   newPreviewImages: [SupEvalKitFileInput!]
-  "Add list of Compatible Software Project identifiers associated with the evaluation kit."
-  addCompatibleSoftwareProjectIds: [ID!] @deprecated(reason: "AddCompatibleSoftwareProjectIds is deprecated and no longer accepted.")
-  "Remove list of Compatible Software Project identifiers associated with the evaluation kit."
-  removeCompatibleSoftwareProjectIds: [ID!] @deprecated(reason: "RemoveCompatibleSoftwareProjectIds is deprecated and no longer accepted.")
 }
 
 "Input for evaluation kit status update."
